@@ -34,6 +34,16 @@ describe Alegra::Items do
       end
     end
 
+    it 'requests a page of items with start and limit' do
+      request = stub_request(:get, 'https://app.alegra.com/api/v1/items')
+                .with(query: { 'start' => '30', 'limit' => '10' })
+                .to_return(status: 200, body: '[{"id":31,"itemCode":"ABC"}]')
+      client = Alegra::Client.new(@params[:username], @params[:apikey])
+
+      expect(client.items.list(start: 30, limit: 10)).to eq([{ id: 31, item_code: 'ABC' }])
+      expect(request).to have_been_requested.once
+    end
+
     it 'should get a specific item by id' do
       VCR.use_cassette('simple_item') do
         expected_response = { id: 1,

@@ -6,10 +6,11 @@ module Alegra
       client.get("items/#{ id }")
     end
 
-    # Return all items
+    # Return a page of items
+    # @param params [ Hash ] optional start and limit query parameters
     # @return [ Array ]
-    def list()
-      client.get('items')
+    def list(params = {})
+      client.get('items', params)
     end
 
     # @param params [ Hash ]

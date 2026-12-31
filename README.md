@@ -66,9 +66,11 @@ client.contacts.delete(1)
 
 ### Items
 
-You can list all your items:
+List items using the default page, or pass `start` and `limit` to request a specific page:
+
 ```ruby
 client.items.list()
+client.items.list(start: 30, limit: 10)
 ```
 
 Get a specific item by id:
